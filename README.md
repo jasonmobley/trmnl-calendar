@@ -21,3 +21,12 @@ aws ssm put-parameter \
   --overwrite \
   --region us-east-2
 ```
+
+The Lambda only picks up new parameter values when it is deployed, so redeploy after changing either one:
+
+```shell
+gh workflow run deploy.yml --ref main
+```
+
+If the deploy fails with `No changes to deploy`, the Lambda still has the old values. Make a small edit to the
+function's `Description` in `template.yaml` and push it to force an update.

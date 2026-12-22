@@ -8,7 +8,7 @@ Description: >
 Globals:
   Function:
     Runtime: python3.12
-    Timeout: 30
+    Timeout: 60
     MemorySize: 128
     # Structured logging format for CloudWatch Logs Insights queries
     LoggingConfig:
