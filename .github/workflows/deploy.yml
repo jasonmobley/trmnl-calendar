@@ -15,6 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # sam build needs a Python matching the Lambda runtime in template.yaml
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_SAM_DEPLOY_ROLE_ARN }}
